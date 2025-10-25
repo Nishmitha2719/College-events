@@ -8,12 +8,12 @@ export type EventCategory =
 
 export type EventLocation = 
   | "Library" 
-  | "Field House" 
-  | "Student Center" 
-  | "Main Hall" 
-  | "Remote/Online" 
-  | "Engineering Building"
-  | "Arts Center";
+  | "Sambhram Hall" 
+  | "BC Alva" 
+  | "Shambavi hall" 
+  | "ADL 03 & 04" 
+  | "College campus"
+  | "Sac Oath";
 
 export interface Event {
   id: string;

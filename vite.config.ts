@@ -1,19 +1,28 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
+// vite.config.ts (REQUIRED FIXES)
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react-swc';
+import path from 'path'; // Need to import path
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  base: "./", // 👈 important for relative asset paths
-  server: {
-    host: "::",
-    port: 8080,
-  },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+export default defineConfig({
+  plugins: [react()],
+  
+  // 💡 1. Base Path Fix: Ensures absolute paths start from the root
+  base: '/', 
+  
+  // 💡 2. Path Aliases Fix: Ensures Rollup resolves paths like '@/components'
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      // Must define the root alias (typically '@/...')
+      '@': path.resolve(__dirname, './src'),
     },
   },
-}));
+  
+  // 💡 3. Explicit Entry Point (High Success Rate Fix)
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+      },
+    },
+  },
+});

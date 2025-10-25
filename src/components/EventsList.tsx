@@ -24,7 +24,7 @@ const EventsList = ({
 
   useEffect(() => {
     loadEvents();
-  }, [selectedDate]);
+  }, [selectedDate, selectedCategories, selectedLocations]);
 
   const loadEvents = async () => {
     setLoading(true);
@@ -36,13 +36,21 @@ const EventsList = ({
 
       // Filter by date if selected
       if (selectedDate) {
-        const dateStr = selectedDate.toISOString().split('T')[0];
+        // Convert selected date to YYYY-MM-DD format for database comparison
+        const year = selectedDate.getFullYear();
+        const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+        const day = String(selectedDate.getDate()).padStart(2, '0');
+        const dateStr = `${year}-${month}-${day}`;
         query = query.eq("event_date", dateStr);
       }
 
       const { data, error } = await query.order("event_date", { ascending: true });
 
       if (error) throw error;
+
+      console.log("Selected date:", selectedDate);
+      console.log("Date string used for query:", selectedDate ? `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}` : 'none');
+      console.log("Raw data from database:", data);
 
       const formattedEvents: Event[] = (data || []).map((event) => ({
         id: event.id,
