@@ -1,7 +1,7 @@
 import { Event, EventCategory, EventLocation } from "@/types/event";
 import EventCard from "./EventCard";
 import { Card } from "@/components/ui/card";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -24,7 +24,8 @@ const EventsList = ({
 
   useEffect(() => {
     loadEvents();
-  }, [selectedDate, selectedCategories, selectedLocations]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedDate]);
 
   const loadEvents = async () => {
     setLoading(true);

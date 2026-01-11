@@ -147,12 +147,12 @@ const SubmitEvent = () => {
                       <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="academic">Academic</SelectItem>
-                      <SelectItem value="sports">Sports</SelectItem>
-                      <SelectItem value="career">Career Services</SelectItem>
-                      <SelectItem value="social">Social</SelectItem>
-                      <SelectItem value="arts">Arts & Culture</SelectItem>
-                      <SelectItem value="technical">Technical</SelectItem>
+                      <SelectItem value="Academic">Academic</SelectItem>
+                      <SelectItem value="Sports">Sports</SelectItem>
+                      <SelectItem value="Career Services">Career Services</SelectItem>
+                      <SelectItem value="Social">Social</SelectItem>
+                      <SelectItem value="Arts & Culture">Arts & Culture</SelectItem>
+                      <SelectItem value="Technical">Technical</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -216,13 +216,13 @@ const SubmitEvent = () => {
                       <SelectValue placeholder="Select a location" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="library">Library</SelectItem>
-                      <SelectItem value="field-house">Field House</SelectItem>
-                      <SelectItem value="student-center">Student Center</SelectItem>
-                      <SelectItem value="main-hall">Main Hall</SelectItem>
-                      <SelectItem value="remote">Remote/Online</SelectItem>
-                      <SelectItem value="engineering">Engineering Building</SelectItem>
-                      <SelectItem value="arts-center">Arts Center</SelectItem>
+                      <SelectItem value="Library">Library</SelectItem>
+                      <SelectItem value="Sambhram Hall">Sambhram Hall</SelectItem>
+                      <SelectItem value="BC Alva">BC Alva</SelectItem>
+                      <SelectItem value="Shambavi hall">Shambavi hall</SelectItem>
+                      <SelectItem value="ADL 03 & 04">ADL 03 & 04</SelectItem>
+                      <SelectItem value="College campus">College campus</SelectItem>
+                      <SelectItem value="Sac Oath">Sac Oath</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
