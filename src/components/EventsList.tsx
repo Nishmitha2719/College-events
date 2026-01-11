@@ -24,7 +24,6 @@ const EventsList = ({
 
   useEffect(() => {
     loadEvents();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedDate]);
 
   const loadEvents = async () => {

@@ -47,9 +47,9 @@ const AdminPanel = () => {
       .from("user_roles")
       .select("role")
       .eq("user_id", session.user.id)
-      .single();
+      .eq("role", "admin");
 
-    if (roles?.role !== "admin") {
+    if (!roles || roles.length === 0) {
       toast.error("Access denied. Admin only.");
       navigate("/");
       return;

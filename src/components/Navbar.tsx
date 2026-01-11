@@ -38,9 +38,9 @@ const Navbar = () => {
       .from("user_roles")
       .select("role")
       .eq("user_id", userId)
-      .single();
+      .eq("role", "admin");
 
-    setIsAdmin(data?.role === "admin");
+    setIsAdmin(data && data.length > 0);
   };
 
   const handleLogout = async () => {
