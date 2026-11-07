@@ -54,7 +54,7 @@ const FilterSidebar = ({
   };
 
   return (
-    <Card className="shadow-md border-border sticky top-4">
+    <Card className="sticky top-4">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
           <Filter className="w-5 h-5 text-primary" />

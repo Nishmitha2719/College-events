@@ -1,7 +1,4 @@
 import { useState } from "react";
-import { Calendar, Search, Filter, Bell } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import EventsCalendar from "@/components/EventsCalendar";
@@ -20,7 +17,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <Hero
-        searchQuery={searchQuery} 
+        searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         onFilterClick={() => setShowFilters(!showFilters)}
       />

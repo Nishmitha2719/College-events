@@ -142,10 +142,10 @@ const EventDetail = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground py-6">
+      <div className="border-b bg-white py-4">
         <div className="container mx-auto px-4">
           <Link to="/">
-            <Button variant="ghost" className="mb-4 text-white hover:bg-white/10 hover:text-white">
+            <Button variant="ghost" className="mb-2">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Events
             </Button>

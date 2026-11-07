@@ -10,13 +10,13 @@ interface EventCardProps {
   event: Event;
 }
 
-const categoryColors = {
-  "Academic": "bg-[hsl(var(--category-academic))] text-white",
-  "Sports": "bg-[hsl(var(--category-sports))] text-white",
-  "Career Services": "bg-[hsl(var(--category-career))] text-white",
-  "Social": "bg-[hsl(var(--category-social))] text-white",
-  "Arts & Culture": "bg-[hsl(var(--category-arts))] text-white",
-  "Technical": "bg-[hsl(var(--category-technical))] text-white"
+const categoryColors: Record<string, string> = {
+  Academic: "bg-blue-50 text-blue-700 border-blue-200",
+  Sports: "bg-green-50 text-green-700 border-green-200",
+  "Career Services": "bg-purple-50 text-purple-700 border-purple-200",
+  Social: "bg-pink-50 text-pink-700 border-pink-200",
+  "Arts & Culture": "bg-orange-50 text-orange-700 border-orange-200",
+  Technical: "bg-slate-50 text-slate-700 border-slate-200",
 };
 
 const EventCard = ({ event }: EventCardProps) => {
@@ -29,12 +29,13 @@ const EventCard = ({ event }: EventCardProps) => {
 
   return (
     <Link to={`/event/${event.id}`}>
-      <Card className="group hover:shadow-lg transition-all duration-300 border-border hover:border-primary/30 overflow-hidden h-full flex flex-col">
-        <div className="h-2 bg-gradient-to-r from-primary via-primary-glow to-secondary" />
-        
+      <Card className="border h-full flex flex-col hover:border-primary/40">
         <CardHeader className="space-y-3 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <Badge className={`${categoryColors[event.category]} hover:opacity-90`}>
+            <Badge
+              variant="outline"
+              className={categoryColors[event.category] || ""}
+            >
               {event.category}
             </Badge>
             <Button
@@ -43,15 +44,15 @@ const EventCard = ({ event }: EventCardProps) => {
               className="h-8 w-8"
               onClick={handleRsvp}
             >
-              <Heart 
-                className={`w-4 h-4 transition-colors ${
-                  isRsvped ? 'fill-secondary text-secondary' : 'text-muted-foreground'
-                }`} 
+              <Heart
+                className={`w-4 h-4 ${
+                  isRsvped ? "fill-red-500 text-red-500" : "text-muted-foreground"
+                }`}
               />
             </Button>
           </div>
 
-          <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+          <h3 className="text-lg font-semibold text-foreground line-clamp-2">
             {event.title}
           </h3>
 
@@ -60,42 +61,42 @@ const EventCard = ({ event }: EventCardProps) => {
           </p>
         </CardHeader>
 
-        <CardContent className="space-y-3">
+        <CardContent className="space-y-2">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="w-4 h-4 text-primary" />
+            <MapPin className="w-4 h-4 shrink-0" />
             <span>{event.location}</span>
           </div>
 
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Clock className="w-4 h-4 text-primary" />
-            <span>{event.startTime} - {event.endTime}</span>
+            <Clock className="w-4 h-4 shrink-0" />
+            <span>
+              {event.startTime} - {event.endTime}
+            </span>
           </div>
 
           {event.capacity && (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Users className="w-4 h-4 text-primary" />
-              <span>{event.registered || 0} / {event.capacity} registered</span>
+              <Users className="w-4 h-4 shrink-0" />
+              <span>
+                {event.registered || 0} / {event.capacity} registered
+              </span>
             </div>
           )}
 
-          <div className="pt-2">
-            <p className="text-xs text-muted-foreground">
-              Organized by <span className="font-medium text-foreground">{event.organizer}</span>
-            </p>
-          </div>
+          <p className="text-xs text-muted-foreground pt-1">
+            Organized by{" "}
+            <span className="font-medium text-foreground">{event.organizer}</span>
+          </p>
         </CardContent>
 
         <CardFooter>
-          <Button 
-            className={`w-full ${
-              isRsvped 
-                ? 'bg-secondary hover:bg-secondary/90' 
-                : 'bg-primary hover:bg-primary/90'
-            }`}
+          <Button
+            className="w-full"
+            variant={isRsvped ? "secondary" : "default"}
             onClick={handleRsvp}
           >
             <Calendar className="w-4 h-4 mr-2" />
-            {isRsvped ? 'RSVP Confirmed' : 'RSVP Now'}
+            {isRsvped ? "RSVP Confirmed" : "RSVP Now"}
           </Button>
         </CardFooter>
       </Card>

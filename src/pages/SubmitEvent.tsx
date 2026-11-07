@@ -98,16 +98,18 @@ const SubmitEvent = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground py-8">
+      <div className="border-b bg-white py-6">
         <div className="container mx-auto px-4">
           <Link to="/">
-            <Button variant="ghost" className="mb-4 text-white hover:bg-white/10 hover:text-white">
+            <Button variant="ghost" className="mb-2">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Events
             </Button>
           </Link>
-          <h1 className="text-4xl font-bold">Submit an Event</h1>
-          <p className="text-white/90 mt-2">Share your event with the campus community</p>
+          <h1 className="text-2xl font-bold">Submit an Event</h1>
+          <p className="text-muted-foreground mt-1">
+            Fill out the form below. An admin will review it before it goes live.
+          </p>
         </div>
       </div>
 
@@ -266,9 +268,9 @@ const SubmitEvent = () => {
 
                 {/* Submit Button */}
                 <div className="flex gap-3 pt-4">
-                  <Button 
-                    type="submit" 
-                    className="flex-1 bg-primary hover:bg-primary/90"
+                  <Button
+                    type="submit"
+                    className="flex-1"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
@@ -291,7 +293,7 @@ const SubmitEvent = () => {
           </Card>
 
           {/* Info Card */}
-          <Card className="mt-6 bg-muted/50">
+          <Card className="mt-6 border-dashed">
             <CardContent className="pt-6">
               <div className="flex gap-3">
                 <Calendar className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />

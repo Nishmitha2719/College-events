@@ -108,7 +108,7 @@ const AdminPanel = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         <Button
           variant="ghost"
@@ -120,10 +120,8 @@ const AdminPanel = () => {
         </Button>
 
         <div className="mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Admin Panel
-          </h1>
-          <p className="text-muted-foreground mt-2">
+          <h1 className="text-2xl font-bold">Admin Panel</h1>
+          <p className="text-muted-foreground mt-1">
             Review and approve submitted events
           </p>
         </div>

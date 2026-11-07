@@ -33,7 +33,7 @@ const EventsCalendar = ({ selectedDate, setSelectedDate }: EventsCalendarProps) 
   }, []);
 
   return (
-    <Card className="shadow-md border-border">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <CalendarDays className="w-5 h-5 text-primary" />
